@@ -1,4 +1,3 @@
-
 const textEl = document.getElementById("text");
 const startBtn = document.getElementById("startBtn");
 const audio = document.getElementById("bg-music");
@@ -6,7 +5,7 @@ const audio = document.getElementById("bg-music");
 const glitchSound = new Audio("glitch.mp3");
 
 const messages = [
-  "you don’t exist.",
+  "you don't exist.",
   "wired is watching.",
   "everyone is connected.",
   "you are not real.",
@@ -50,6 +49,35 @@ function showMessage() {
   }
 }
 
+function handleCommand(cmd) {
+  const response = document.createElement("div");
+  response.className = "command-response";
+  switch (cmd) {
+    case "help":
+      response.textContent = "Available commands:\n- help: Show this help message\n- whoami: Check your identity\n- connect: Connect to the Wired\n- trust: Trust the system\n- disconnect: Try to disconnect\n- clear: Clear the terminal";
+      break;
+    case "whoami":
+      response.textContent = "you are just data in the Wired.";
+      break;
+    case "connect":
+      response.textContent = "connecting to lain...\nconnection established.";
+      break;
+    case "trust":
+      response.textContent = "she is watching. always watching.";
+      break;
+    case "disconnect":
+      response.textContent = "you can't disconnect from the Wired.";
+      break;
+    case "clear":
+      textEl.innerHTML = "";
+      return;
+    default:
+      response.textContent = "unknown command. type 'help' for available commands.";
+  }
+  textEl.appendChild(response);
+  glitchSound.play();
+}
+
 function enableCommandInput() {
   const input = document.createElement("input");
   input.type = "text";
@@ -64,32 +92,6 @@ function enableCommandInput() {
       input.value = "";
     }
   });
-}
-
-function handleCommand(cmd) {
-  const response = document.createElement("div");
-  response.className = "command-response";
-  switch (cmd) {
-    case "help":
-      response.textContent = "Commands: whoami, connect, trust, disconnect";
-      break;
-    case "whoami":
-      response.textContent = "you are just data.";
-      break;
-    case "connect":
-      response.textContent = "connecting to lain...";
-      break;
-    case "trust":
-      response.textContent = "she is watching.";
-      break;
-    case "disconnect":
-      response.textContent = "you can't.";
-      break;
-    default:
-      response.textContent = "unknown command";
-  }
-  textEl.appendChild(response);
-  glitchSound.play();
 }
 
 startBtn.addEventListener("click", () => {
@@ -102,22 +104,4 @@ function showLog(content) {
   const logOut = document.getElementById("logOutput");
   logOut.innerText = content;
   glitchSound.play();
-}
-
-function enableCommandInput() {
-  const input = document.createElement("input");
-  input.type = "text";
-  input.className = "cmd-input";
-  input.placeholder = "enter command...";
-  textEl.appendChild(input);
-  input.focus();
-
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      handleCommand(input.value.toLowerCase());
-      input.value = "";
-    }
-  });
-
-  document.getElementById("fileBrowser").classList.remove("hidden");
 }
