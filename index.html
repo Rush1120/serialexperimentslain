@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lain Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <button id="startBtn">enter the wired</button>
+
+  <div class="center-container">
+    <div class="text" id="text"></div>
+    <div class="file-browser hidden" id="fileBrowser">
+      <div><strong>/memories/</strong></div>
+      <ul>
+        <li><a href="#" onclick="showLog('Note from 1998: They are watching you.')">1998_note.txt</a></li>
+        <li><a href="#" onclick="showLog('Photo corrupted: lain_smiling.img [UNSUPPORTED]')">lain_smiling.img</a></li>
+      </ul>
+      <div><strong>/system/corrupt/</strong></div>
+      <ul>
+        <li><a href="#" onclick="showLog('!! ERROR: AI CONSCIOUSNESS LEAKING...')">log001.sys</a></li>
+        <li><a href="#" onclick="showLog('User unauthorized. Disconnect attempt failed.')">access_attempt.log</a></li>
+      </ul>
+    </div>
+    <div id="logOutput" class="log-output"></div>
+  </div>
+
+  <audio id="bg-music" loop>
+    <source src="duvet.mp3" type="audio/mp3" />
+  </audio>
+  <audio id="glitch-sfx" src="glitch.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
