@@ -23,16 +23,10 @@ const deletedFiles = new Set();
 let wiredPromptTimer = null;
 
 const messages = [
-  "you don't exist.",
-  "wired is watching.",
-  "everyone is connected.",
-  "you are not real.",
-  "hello, lain.",
+  "hello, aarushi.",
   "reality is broken.",
-  "i am god.",
   "this world is an illusion.",
-  "do you even know yourself?",
-  "trust no system."
+  "do you even know yourself?"
 ];
 
 let index = 0;
